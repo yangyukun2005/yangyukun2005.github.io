@@ -4,6 +4,36 @@ layout: compress
 
 {% include base_path %}
 
+{% if site.data.maintenance.enabled %}
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站维护中 | Site under maintenance</title>
+    <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding: 1.5rem;
+        text-align: center;
+      }
+      main {
+        max-width: 36rem;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      {% capture notice %}{% include maintenance.md %}{% endcapture %}
+      {{ notice | markdownify }}
+    </main>
+  </body>
+</html>
+{% else %}
 <!doctype html>
 <html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
   <head>
@@ -29,3 +59,4 @@ layout: compress
 
   </body>
 </html>
+{% endif %}
