@@ -4,7 +4,7 @@ layout: compress
 
 {% include base_path %}
 
-{% if site.data.maintenance.enabled %}
+{% if site.data.maintenance.enabled and jekyll.environment == "production" %}
 <!doctype html>
 <html lang="zh-CN">
   <head>
